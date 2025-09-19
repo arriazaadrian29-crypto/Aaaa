@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Universo para Ti</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #0f0a1c, #2a0b4d, #4d1568, #2e0947, #0f0a1c);
+            background-size: 400% 400%;
+            animation: fondoColorido 20s ease infinite;
+        }
+
+        @keyframes fondoColorido {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .universo {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Estrella en el centro */
+        .estrella {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #fffdf8, #f8d356);
+            border-radius: 50%;
+            box-shadow: 0 0 40px 10px #f8d356, 0 0 80px 20px #f8d356;
+            z-index: 10;
+        }
+
+        /* Órbitas de los planetas */
+        .planeta-orbita-1, .planeta-orbita-2, .planeta-orbita-3,
+        .planeta-orbita-4, .planeta-orbita-5, .planeta-orbita-6 {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Tamaños y tiempos de órbita */
+        .planeta-orbita-1 { width: 150px; height: 150px; animation: orbita 20s linear infinite; }
+        .planeta-orbita-2 { width: 220px; height: 220px; animation: orbita 25s linear infinite reverse; }
+        .planeta-orbita-3 { width: 300px; height: 300px; animation: orbita 30s linear infinite; }
+        .planeta-orbita-4 { width: 380px; height: 380px; animation: orbita 35s linear infinite reverse; }
+        .planeta-orbita-5 { width: 460px; height: 460px; animation: orbita 40s linear infinite; }
+        .planeta-orbita-6 { width: 540px; height: 540px; animation: orbita 45s linear infinite reverse; }
+
+        @keyframes orbita {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Estilo de los planetas */
+        .planeta {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            text-shadow: 0 0 5px #000;
+        }
+
+        /* Colores de los planetas */
+        .planeta-orbita-1 .planeta { background: radial-gradient(circle, #f44336, #d32f2f); right: 0; }
+        .planeta-orbita-2 .planeta { background: radial-gradient(circle, #2196f3, #1976d2); right: 0; }
+        .planeta-orbita-3 .planeta { background: radial-gradient(circle, #4caf50, #388e3c); right: 0; }
+        .planeta-orbita-4 .planeta { background: radial-gradient(circle, #ffeb3b, #fbc02d); right: 0; }
+        .planeta-orbita-5 .planeta { background: radial-gradient(circle, #9c27b0, #7b1fa2); right: 0; }
+        .planeta-orbita-6 .planeta { background: radial-gradient(circle, #e91e63, #c2185b); right: 0; }
+
+        .nombre-planeta {
+            font-family: 'Arial', sans-serif;
+            position: absolute;
+            top: -20px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .planeta:hover .nombre-planeta {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="universo">
+        <div class="estrella"></div>
+        
+        <div class="planeta-orbita-1">
+            <div class="planeta">
+                <span class="nombre-planeta">Mi Amor</span>
+            </div>
+        </div>
+        
+        <div class="planeta-orbita-2">
+            <div class="planeta">
+                <span class="nombre-planeta">Mi Cielo</span>
+            </div>
+        </div>
+        
+        <div class="planeta-orbita-3">
+            <div class="planeta">
+                <span class="nombre-planeta">Mi Vida</span>
+            </div>
+        </div>
+        
+        <div class="planeta-orbita-4">
+            <div class="planeta">
+                <span class="nombre-planeta">Mi Reina</span>
+            </div>
+        </div>
+
+        <div class="planeta-orbita-5">
+            <div class="planeta">
+                <span class="nombre-planeta">Mi Corazón</span>
+            </div>
+        </div>
+
+        <div class="planeta-orbita-6">
+            <div class="planeta">
+                <span class="nombre-planeta">Mi Universo</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
